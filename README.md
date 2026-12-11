@@ -11,7 +11,7 @@ Self-administered cloud server (Hetzner Cloud VPS, own domain) that I set up and
 | Containers | Docker, managed through the [1Panel](https://github.com/1Panel-dev/1Panel) web panel |
 | Reverse proxy / TLS | [Nginx Proxy Manager](https://github.com/NginxProxyManager/nginx-proxy-manager) |
 | Network filtering | Hetzner Cloud Firewall |
-| Remote access | SSH |
+| Remote access | SSH (key-only) |
 
 ## Services
 
@@ -45,7 +45,8 @@ flowchart LR
 - [x] Cloud firewall in front of the host: only 22 / 80 / 443 open to the Internet (Docker-published ports bypass `ufw`, so filtering is done at the Hetzner level) — verified from outside with `Test-NetConnection`
 - [x] Admin interfaces (1Panel, proxy manager) no longer exposed; reached through an SSH tunnel
 - [x] Web services reachable from the Internet only through the reverse proxy (direct container ports blocked by the firewall)
-- [ ] SSH: key-only authentication, no password login, non-root user with `sudo`
+- [x] SSH: key-only authentication (Ed25519); password and keyboard-interactive login disabled, root restricted to keys (`PermitRootLogin prohibit-password`) via a drop-in that overrides the cloud-init default — verified that forced password login is rejected
+- [ ] SSH: day-to-day login as a non-root user with `sudo`
 - [ ] Pinned image versions instead of `latest` / `edge` tags, scheduled updates
 - [ ] Automatic security updates (`unattended-upgrades`) and periodic reboots for kernel patches
 - [ ] Backups / snapshots of service data and configuration
