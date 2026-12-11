@@ -49,7 +49,8 @@ flowchart LR
 - [ ] SSH: day-to-day login as a non-root user with `sudo`
 - [ ] Pinned image versions instead of `latest` / `edge` tags, scheduled updates
 - [ ] Automatic security updates (`unattended-upgrades`) and periodic reboots for kernel patches
-- [ ] Backups / snapshots of service data and configuration
+- [x] Pre-maintenance snapshot: clean shutdown, then a Hetzner snapshot of the whole server, then service health check after restart (`docker ps`)
+- [ ] Scheduled automatic backups of service data and configuration
 
 ## Security note
 
