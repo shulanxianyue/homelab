@@ -48,6 +48,8 @@ flowchart LR
 - [x] SSH: key-only authentication (Ed25519); password and keyboard-interactive login disabled, root restricted to keys (`PermitRootLogin prohibit-password`) via a drop-in that overrides the cloud-init default — verified that forced password login is rejected
 - [ ] SSH: day-to-day login as a non-root user with `sudo`
 - [ ] Pinned image versions instead of `latest` / `edge` tags, scheduled updates
+- [x] Containers set to `restart: unless-stopped` so every service comes back after a reboot (found during maintenance: only the proxy restarted on its own)
+- [x] System brought up to date (`apt upgrade`, ~80 pending packages) and rebooted onto the patched kernel, after a snapshot
 - [ ] Automatic security updates (`unattended-upgrades`) and periodic reboots for kernel patches
 - [x] Pre-maintenance snapshot: clean shutdown, then a Hetzner snapshot of the whole server, then service health check after restart (`docker ps`)
 - [ ] Scheduled automatic backups of service data and configuration
